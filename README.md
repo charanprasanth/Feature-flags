@@ -21,6 +21,12 @@ Works with the **Feature Flags Backend + Dashboard** you built.
 
 ---
 
+## 📝 Sign Up for API Key
+
+To get started, sign up at [Feature Flag Dashboard](https://featureflag.netlify.app/) to obtain your API key. After signing up, you can create feature flags on the dashboard to use in your app.
+
+---
+
 ## 📦 Installation
 
 Add to `pubspec.yaml`:
@@ -29,15 +35,6 @@ Add to `pubspec.yaml`:
 dependencies:
   feature_flags: 0.0.1
 ```
-
-or (local development):
-
-```yaml
-dependencies:
-  feature_flags:
-    path: ../feature_flags
-```
-
 ---
 
 ## 🚀 Quick Start
