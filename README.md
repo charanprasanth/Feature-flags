@@ -27,7 +27,7 @@ Add to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  feature_flags: 0.1.0
+  feature_flags: 0.0.1
 ```
 
 or (local development):

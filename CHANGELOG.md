@@ -1,3 +1,8 @@
 ## 0.0.1
 
-* TODO: Describe initial release.
+- Initial release
+- Flutter SDK for Feature Flags
+- API key authentication
+- Offline cache
+- Auto refresh
+

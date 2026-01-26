@@ -1,6 +1,6 @@
 import 'src/client.dart';
 
-class FeatureFlags {
+class FeatureFlagSDK {
   static final _client = FeatureFlagClient();
 
   static Future<void> init({

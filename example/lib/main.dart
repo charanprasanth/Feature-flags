@@ -1,10 +1,10 @@
+import 'package:feature_flag_sdk/feature_flag_sdk.dart';
 import 'package:flutter/material.dart';
-import 'package:feature_flags/feature_flags.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FeatureFlags.init(
+  await FeatureFlagSDK.init(
     apiKey: "YOUR_API_KEY",
   );
 
@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final enabled = FeatureFlags.isEnabled("new_home");
+    final enabled = FeatureFlagSDK.isEnabled("new_home");
 
     return MaterialApp(
       home: Scaffold(
