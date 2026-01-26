@@ -1,6 +1,8 @@
-name: feature_flags
+name: feature_flag
 description: "A new Flutter package project."
 version: 0.1.0
+homepage: https://featureflag.netlify.app/
+repository: https://github.com/charanprasanth/Feature-flags
 
 environment:
   sdk: ^3.10.4
