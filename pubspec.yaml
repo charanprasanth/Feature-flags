@@ -1,6 +1,6 @@
 name: feature_flag_sdk
 description: Feature flag SDK for Flutter with remote toggle, caching, and offline support.
-version: 0.0.1
+version: 0.0.2
 homepage: https://featureflag.netlify.app/
 repository: https://github.com/charanprasanth/Feature-flags
 

@@ -6,3 +6,6 @@
 - Offline cache
 - Auto refresh
 
+## 0.0.2
+
+- Instructions updated
