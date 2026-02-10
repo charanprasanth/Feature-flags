@@ -1,51 +1,47 @@
-# 🚀 Feature Flags Flutter SDK
+# Feature Flags SDK
 
-Lightweight, fast, self-hosted feature flag SDK for Flutter apps.
+Lightweight, fast feature flag SDK for Flutter apps.
 Toggle features remotely without rebuilding your app.
 
-Works with the **Feature Flags Backend + Dashboard** you built.
+Works with the **Feature Flags Backend + Dashboard** built.
 
----
 
-## ✨ Features
+## Features
 
-* 🔑 API key based authentication
-* ⚡ Fast flag fetch
-* 💾 Local cache & offline fallback
-* 🔁 Auto refresh (polling)
-* 🧠 Simple API (`isEnabled`)
-* 🧩 Works with any Flutter app
-* 🌍 Supports multiple environments
-* 🔒 Secure (hashed keys, no secrets stored)
-* 🚀 Production ready
+* API key based authentication
+* Fast flag fetch
+* Local cache & offline fallback
+* Simple API (`isEnabled`)
+* Works with any Flutter app
+* Supports multiple environments
+* Secure (hashed keys, no secrets stored)
+* Production ready
 
----
 
-## 📝 Sign Up for API Key
+## Sign Up for API Key
 
-To get started, sign up at [Feature Flag Dashboard](https://featureflag.netlify.app/) to obtain your API key. After signing up, you can create feature flags on the dashboard to use in your app.
+To get started, sign up at [Feature Flag Dashboard](https://tinkers.dev/featureflags/) to obtain your API key. After signing up, you can create feature flags on the dashboard to use in your app.
 
----
 
-## 📦 Installation
+## Installation
 
 Add to `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  feature_flags: 0.0.2
+  feature_flags: 0.0.3
 ```
----
 
-## 🚀 Quick Start
 
-### 1️⃣ Initialize SDK
+## Quick Start
+
+### 1. Initialize SDK
 
 ```dart
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FeatureFlags.init(
+  await FeatureFlagSDK.init(
     apiKey: "YOUR_API_KEY",
   );
 
@@ -53,43 +49,26 @@ void main() async {
 }
 ```
 
----
 
-### 2️⃣ Use flags anywhere
+### 2. Use flags anywhere
 
 ```dart
-if (FeatureFlags.isEnabled("new_home")) {
+if (FeatureFlagSDK.isEnabled("new_home")) {
   return NewHome();
 } else {
   return OldHome();
 }
 ```
 
----
 
-## 🔄 Live updates
-
-Flags are refreshed automatically (every 30s by default).
-
-To manually rebuild UI:
+## Fallback values
 
 ```dart
-setState(() {});
+FeatureFlagSDK.isEnabled("new_home", fallbackValue: false);
 ```
 
-or any state management packages that u prefer
 
----
-
-## 🧠 Fallback values
-
-```dart
-FeatureFlags.isEnabled("new_home", fallback: false);
-```
-
----
-
-## 📴 Offline support
+## Offline support
 
 If network fails:
 
@@ -97,51 +76,34 @@ If network fails:
 * app never crashes
 * perfect for production
 
----
 
-## ⚙️ Configuration
-
-### Change refresh interval
-
-```dart
-await FeatureFlags.init(
-  apiKey: "...",
-);
-```
-
----
-
-## 🔒 Security model
+## Security model
 
 * SDK uses **API keys**, not JWT
 * Keys are scoped to environment
 * Backend stores only hashed keys
-* Raw keys shown only once
 * Safe to ship in production apps
 
----
 
-## 🧩 Example
+## Example
 
 ```dart
 Text(
-  FeatureFlags.isEnabled("new_home")
+  FeatureFlagSDK.isEnabled("new_home")
     ? "New UI"
     : "Old UI",
 );
 ```
 
----
 
-## 🛑 Dispose (optional)
+## Dispose (optional)
 
 ```dart
-FeatureFlags.dispose();
+FeatureFlagSDK.dispose();
 ```
 
----
 
-## 🧠 Roadmap
+## Roadmap
 
 * [ ] Stream updates (no rebuild)
 * [ ] Widget builder
@@ -152,21 +114,16 @@ FeatureFlags.dispose();
 * [ ] React SDK
 * [ ] Web SDK
 
----
 
-## 🏆 Why this exists
+## Why this exists
 
 This SDK is:
 
 * fast
 * simple
-* self-hosted
-* cheap - free for now
+* free
 * perfect for indie apps & startups
 
----
+Reach out on GitHub https://github.com/charanprasanth if you have ideas feedback or want to contribute
+If you use this in production, star the repo!
 
-## 👨‍💻 Author
-
-Built with ❤️ by **Charan**
-If you use this in production, ⭐ star the repo!

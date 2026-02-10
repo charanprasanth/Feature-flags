@@ -9,3 +9,8 @@
 ## 0.0.2
 
 - Instructions updated
+
+## 0.0.3
+
+- Instructions updated
+- Bug Fixes and Improvements

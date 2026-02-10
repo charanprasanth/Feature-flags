@@ -1,30 +1,32 @@
 import 'src/client.dart';
 
+/// Feature flag SDK for Flutter apps.
+///
+/// Use this SDK to initialize remote feature flags
+/// and check whether a feature is enabled at runtime.
 class FeatureFlagSDK {
   static final _client = FeatureFlagClient();
 
-  static Future<void> init({
-    required String apiKey,
-    Duration refreshInterval = const Duration(seconds: 30),
-  }) async {
-    await _client.init(
-      apiKey: apiKey,
-      refreshInterval: refreshInterval,
-    );
+  /// Initializes the Feature Flag SDK using the provided [apiKey].
+  ///
+  /// This method must be called once during app startup
+  /// before calling [isEnabled].
+  static Future<void> init({required String apiKey}) async {
+    await _client.init(apiKey: apiKey);
   }
 
-  static bool isEnabled(String key, {bool fallback = false}) {
-    return _client.getBool(key, fallback);
+  /// Returns whether the feature flag identified by [key] is enabled.
+  ///
+  /// If the flag is not found or not yet available
+  /// the [fallback] value will be returned.
+  static bool isEnabled(String key, {bool fallbackValue = false}) {
+    return _client.getBool(key, fallbackValue);
   }
 
-  static String getString(String key, {String fallback = ""}) {
-    return _client.getString(key, fallback);
-  }
-
-  static int getNumber(String key, {int fallback = 0}) {
-    return _client.getNumber(key, fallback);
-  }
-
+  /// Disposes resources used by the SDK.
+  ///
+  /// Call this when the SDK is no longer needed to
+  /// stop background tasks and free memory.
   static void dispose() {
     _client.dispose();
   }

@@ -4,9 +4,7 @@ import 'package:flutter/material.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await FeatureFlagSDK.init(
-    apiKey: "YOUR_API_KEY",
-  );
+  await FeatureFlagSDK.init(apiKey: "YOUR_API_KEY");
 
   runApp(const MyApp());
 }
@@ -23,7 +21,7 @@ class MyApp extends StatelessWidget {
         appBar: AppBar(title: const Text("Feature Flags Demo")),
         body: Center(
           child: Text(
-            enabled ? "NEW HOME ENABLED" : "OLD HOME",
+            enabled ? "NEW HOME SCREEN" : "OLD HOME SCREEN",
             style: const TextStyle(fontSize: 24),
           ),
         ),

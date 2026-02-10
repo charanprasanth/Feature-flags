@@ -10,10 +10,7 @@ class FeatureFlagClient {
 
   bool _initialized = false;
 
-  Future<void> init({
-    required String apiKey,
-    Duration refreshInterval = const Duration(seconds: 30),
-  }) async {
+  Future<void> init({required String apiKey}) async {
     if (_initialized) return;
     _initialized = true;
 
@@ -21,8 +18,6 @@ class FeatureFlagClient {
 
     await _cache.load();
     await _fetch();
-
-    _timer = Timer.periodic(refreshInterval, (_) => _fetch());
   }
 
   Future<void> _fetch() async {
@@ -34,22 +29,10 @@ class FeatureFlagClient {
     }
   }
 
-  bool getBool(String key, bool fallback) {
+  bool getBool(String key, bool fallbackValue) {
     final v = _cache.get(key);
     if (v is bool) return v;
-    return fallback;
-  }
-
-  String getString(String key, String fallback) {
-    final v = _cache.get(key);
-    if (v is String) return v;
-    return fallback;
-  }
-
-  int getNumber(String key, int fallback) {
-    final v = _cache.get(key);
-    if (v is int) return v;
-    return fallback;
+    return fallbackValue;
   }
 
   void dispose() {
